@@ -4,6 +4,23 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa versionado semántico.
 
+## [1.1.8] - 2026-11-30
+
+### Cambiado
+
+- Referencia de **Trindade Massas** sincronizada a **`v0.8.13`** en los diccionarios ES/EN/PT (`public/locales/{es,en,pt}.json`).
+- Portada OpenGraph `public/assets/og-cover.png` regenerada a 1280×640 con la referencia vigente `v0.8.13`.
+
+### Agregado
+
+- `public/assets/og-cover.source.html` y `scripts/render-og-cover.mjs`: la portada tiene fuente versionada y se vuelve a renderizar con un comando. Antes sólo existía el PNG, así que cada actualización obligaba a rehacerlo a mano.
+- Test dedicado en `tests/data.test.js` ajustado a `v0.8.13` en ES/EN/PT.
+
+### Verificación
+
+- `npm run check` y `npm test` en verde.
+- Endpoints públicos `/api/stats` y `/api/gallery/Trindade` verificados tras el despliegue en el VPS.
+
 ## [1.1.7] - 2026-11-27
 
 ### Cambiado

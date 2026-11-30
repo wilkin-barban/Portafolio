@@ -114,7 +114,7 @@ test("Cauce está presente en los tres idiomas", () => {
   });
 });
 
-test("Trindade está alineado en metadatos, capturas y versión v0.8.12", () => {
+test("Trindade está alineado en metadatos, capturas y versión v0.8.13", () => {
   const projects = JSON.parse(fs.readFileSync(path.join(publicDir, "data", "projects.json"), "utf8"));
   const trindade = projects.find((project) => project.id === "trindade");
 
@@ -132,7 +132,7 @@ test("Trindade está alineado en metadatos, capturas y versión v0.8.12", () => 
     const tr = json.projects.projects.find((project) => project.name === "Trindade Massas");
 
     assert.ok(tr, `Trindade Massas debe existir en ${lang}.json`);
-    const outcome = tr.caseStudy?.sections?.find((section) => /v0\.8\.12/.test(section.text));
-    assert.ok(outcome, `Trindade Massas debe referenciar v0.8.12 en ${lang}.json`);
+    const outcome = tr.caseStudy?.sections?.find((section) => /v0\.8\.13/.test(section.text));
+    assert.ok(outcome, `Trindade Massas debe referenciar v0.8.13 en ${lang}.json`);
   });
 });

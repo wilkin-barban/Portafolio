@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!--
+  Fuente reproducible de la portada OpenGraph del portafolio.
+
+  Se renderiza a public/assets/og-cover.png (1280x640) con:
+    node scripts/render-og-cover.mjs
+
+  Antes de esta fuente la imagen se generó en alguna sesión sin dejar rastro, así que cualquier cambio de versión
+  obligaba a rehacerla a mano. Editar acá, volver a renderizar y el PNG queda alineado con el contenido.
+-->
+<style>
+  @page { size: 1280px 640px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; }
+
+  body {
+    font-family: "Inter", "Segoe UI", "Helvetica Neue", "DejaVu Sans", system-ui, sans-serif;
+    background:
+      repeating-linear-gradient(to right, rgba(15, 23, 42, .045) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to bottom, rgba(15, 23, 42, .045) 0 1px, transparent 1px 40px),
+      #f8fafc;
+    color: #0f172a;
+    overflow: hidden;
+  }
+
+  /* Barra superior tipo terminal: el único acento fuerte del encabezado */
+  .bar { display: flex; height: 8px; }
+  .bar span { flex: 1; }
+  .bar .b1 { background: #2563eb; }
+  .bar .b2 { background: #7c3aed; }
+  .bar .b3 { background: #ea580c; }
+  .bar .b4 { background: #f0b429; }
+  .bar .b5 { background: #16a34a; }
+
+  .page { display: flex; align-items: flex-start; height: 632px; padding: 52px 56px 0; gap: 34px; }
+
+  /* DejaVu Sans mide más que la Inter con la que se diseñó: las medidas de este archivo están ajustadas a la
+     fuente que realmente renderiza, no a la ideal. */
+  .left { width: 596px; padding-top: 10px; }
+
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .logo {
+    width: 70px; height: 70px; border-radius: 16px;
+    background: #2563eb; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 700;
+  }
+  .brand-text .name {
+    color: #2563eb; font-size: 19px; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase;
+  }
+  .brand-text .year { color: #64748b; font-size: 19px; margin-top: 4px; }
+
+  h1 {
+    margin-top: 44px;
+    font-size: 66px; line-height: 1.04; letter-spacing: -.03em; font-weight: 700;
+  }
+  .tagline {
+    margin-top: 22px;
+    color: #2563eb; font-size: 27px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .projects {
+    margin-top: 32px;
+    color: #475569; font-size: 17px; line-height: 1.5; width: 590px;
+  }
+  .links { margin-top: 40px; }
+  .links .site { color: #2563eb; font-size: 19px; font-weight: 700; }
+  .links .repo { color: #64748b; font-size: 17px; margin-top: 8px; }
+
+  .card {
+    width: 536px; margin-top: 4px;
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, .12);
+    overflow: hidden;
+  }
+  .chrome {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-bottom: 1px solid #eef2f7;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .d1 { background: #ef4444; } .d2 { background: #f59e0b; } .d3 { background: #22c55e; }
+  .url {
+    margin-left: 14px; flex: 1; height: 24px; border-radius: 6px;
+    background: #eef2f7; color: #64748b; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .body { padding: 22px 24px 20px; }
+  .eyebrow {
+    color: #2563eb; font-size: 13px; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  .headline {
+    margin-top: 10px; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; font-weight: 700;
+  }
+  .lede { margin-top: 10px; color: #64748b; font-size: 17px; line-height: 1.35; }
+
+  .pills { display: flex; gap: 8px; margin-top: 16px; }
+  .pill {
+    border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 600;
+  }
+  .p1 { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; }
+  .p2 { background: #f5f3ff; border: 1px solid #ddd6fe; color: #6d28d9; }
+  .p3 { background: #ecfdf5; border: 1px solid #bbf7d0; color: #15803d; }
+
+  .divider { height: 1px; background: #eef2f7; margin: 16px 0; }
+
+  .feature { display: flex; align-items: baseline; justify-content: space-between; }
+  .feature .label { font-size: 18px; font-weight: 700; }
+  .feature .version { color: #2563eb; font-size: 14px; font-weight: 600; }
+  .feature .sub { color: #64748b; font-size: 15px; margin-top: 5px; }
+
+  .stack { color: #64748b; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span><span class="b5"></span>
+  </div>
+
+  <div class="page">
+    <div class="left">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div class="brand-text">
+          <div class="name">Wilkin Barban</div>
+          <div class="year">Portfolio 2026</div>
+        </div>
+      </div>
+
+      <h1>Software<br>Developer</h1>
+      <div class="tagline">Full-stack · AI · Automation</div>
+      <div class="projects">
+        CRM Sofia Manager · Segmenta · Cauce · Trindade<br>
+        Super Chat Manager · FF-Converter · pi-auto-compaction
+      </div>
+
+      <div class="links">
+        <div class="site">wilkinbarban.duckdns.org</div>
+        <div class="repo">github.com/wilkin-barban</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chrome">
+        <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+        <span class="url">wilkinbarban.duckdns.org</span>
+      </div>
+      <div class="body">
+        <div class="eyebrow">Portafolio</div>
+        <div class="headline">Productos reales,<br>de punta a punta.</div>
+        <div class="lede">Siete proyectos, casos de estudio,<br>capturas reales y releases.</div>
+
+        <div class="pills">
+          <span class="pill p1">7 proyectos</span>
+          <span class="pill p2">3 idiomas</span>
+          <span class="pill p3">CI verde</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="feature">
+          <span class="label">Trindade Massas</span>
+          <span class="version">v0.8.13</span>
+        </div>
+        <div class="sub">Operación web y Android con ERP Aero32</div>
+
+        <div class="divider"></div>
+
+        <div class="stack">Rust · GTK4 · Docker · Next.js · Android</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
