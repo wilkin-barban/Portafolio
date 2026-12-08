@@ -25,13 +25,31 @@ recuperación. No se atribuye espacio recuperable a imágenes huérfanas.
 
 1. Preservar el ID exacto del contenedor sano antes del primer build.
    Ensayar reemplazo y recuperación en una red interna, sin publicar puertos.
-2. Verificar el proxy en ese ensayo. La configuración actual usa un upstream
-   estático `portfolio:80`: al recrear el contenedor, Nginx podría conservar
-   la dirección anterior aunque el nuevo contenedor esté sano. Validar un
-   cambio que resuelva el nombre dinámicamente antes de tocar el proxy común.
+2. Verificar el proxy en ese ensayo. El alias `portfolio-app-origin` se
+   resuelve mediante el DNS interno de Docker y se usa solo en la ruta del
+   Portafolio. Evita reutilizar un nombre ya configurado como destino estático
+   dentro de Nginx. Antes de activar el cambio, confirma que el alias existe en
+   la red compartida y que Nginx acepta la configuración. El DNS dinámico
+   permite recuperar la ruta al vencer la caché, no garantiza cero interrupción.
 3. En un despliegue autorizado, verificar la web a través de HTTPS antes de
    registrar el nuevo ID. Comparar los informes antes/después y conservar
    imágenes hasta contar con historial útil y con reversión probada.
 
 Nginx, Certbot, la caché compartida, los volúmenes y la
 [retención de logs del proxy](edge-observation.md) quedan fuera del informe.
+
+## Evidencia del alias
+
+En una red Docker interna se ensayaron los modos modular y monolítico,
+ambos con HTTP y HTTPS (certificados sintéticos). En los cuatro modos,
+la portada, el JavaScript y el endpoint de salud respondieron tras reemplazar
+la aplicación y tras volver a la imagen inicial, usando una IP distinta cada
+vez y sin recargar los proxies de ensayo. Las rutas del widget y de Trindade,
+y la de RMA en modo modular, conservaron su destino simulado. También se
+comprobó el desafío ACME y la redirección a HTTPS en los modos con TLS.
+
+La reanudación por DNS puede tardar lo que quede de la caché. Espera la
+verificación pública de HTTPS antes de declarar sano el despliegue. No
+recargues el proxy con la configuración nueva hasta comprobar que el alias
+responde dentro de su red; guarda la configuración anterior para poder
+volver a cargarla si la transición falla.
