@@ -82,6 +82,8 @@ Dominios actuales:
 - `crmsofiamanager.duckdns.org` — CRM Sofia Manager.
 - `trindademasas.duckdns.org` — Trindade Massas.
 
+[Retención de imágenes Docker en modo informe](docs/operations/docker-retention.md).
+
 ## Contenido y capturas
 
 1. Los metadatos técnicos viven en `public/data/projects.json`.

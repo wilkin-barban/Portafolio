@@ -4,6 +4,10 @@ services:
     container_name: portfolio-web
     expose:
       - "80"
+    networks:
+      default:
+        aliases:
+          - portfolio-app-origin
     environment:
       - NODE_ENV=production
       - PORT=80
